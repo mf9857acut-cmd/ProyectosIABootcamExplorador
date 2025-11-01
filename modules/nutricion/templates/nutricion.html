@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Módulo Nutrición{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">Sistema Difuso Nutricional</h2>
+
+    <form action="{{ url_for('nutricion.calcular') }}" method="POST" class="w-50 mx-auto">
+        <div class="mb-3">
+            <label for="peso" class="form-label">Peso (kg):</label>
+            <input type="number" step="0.1" class="form-control" name="peso" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="Estatura" class="form-label">Estatura (m):</label>
+            <input type="number" step="0.01" class="form-control" name="estatura" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="edad" class="form-label">Edad:</label>
+            <input type="number" class="form-control" name="edad" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="sexo" class="form-label">Sexo:</label>
+            <select class="form-select" name="sexo" required>
+                <option value="" disabled selected>Seleccione una opción</option>
+                <option value="M">Masculino</option>
+                <option value="F">Femenino</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Calcular Recomendación</button>
+    </form>
+
+    {% if recomendacion %}
+    <div class="alert alert-info mt-4 text-center">
+        <strong>Recomendación:</strong> {{ recomendacion }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

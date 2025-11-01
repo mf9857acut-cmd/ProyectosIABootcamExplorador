@@ -1,0 +1,7 @@
+Flask>=2.2
+scikit-fuzzy
+numpy
+scikit-learn
+pandas
+matplotlib
+gunicorn        # para despliegue (opcional)

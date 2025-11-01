@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% include 'includes/header.html' %}
+</head>
+<body>
+
+    {% include 'includes/navbar.html' %}
+
+    <main class="container mt-4">
+        {% block content %}
+        <!-- Contenido dinámico de cada página -->
+        {% endblock %}
+    </main>
+
+    {% include 'includes/footer.html' %}
+
+</body>
+</html>
